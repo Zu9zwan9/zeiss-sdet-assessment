@@ -1,0 +1,163 @@
+<testsuite name="speaker.Speaker frequency and sound output" tests="14" errors="0" failures="0" skipped="0" time="0.000353" timestamp="2026-12-07T13:15:19.251053" hostname="mbard.local"><testcase classname="speaker.Speaker frequency and sound output" name="The output must be configurable to any frequency in the AFR (20 Hz) -- @1.1 Bottom, middle and top of the AFR" status="passed" time="3.6e-05"><system-out>
+<![CDATA[
+@scenario.begin
+
+  @REQ-7.1
+  Scenario Outline: The output must be configurable to any frequency in the AFR (20 Hz) -- @1.1 Bottom, middle and top of the AFR
+    When I set the stimulus frequency to 20 Hz ... passed in 0.000s
+    Then the stimulus frequency is 20 Hz within a tolerance of 0.02 ... passed in 0.000s
+
+@scenario.end
+--------------------------------------------------------------------------------
+]]>
+</system-out></testcase><testcase classname="speaker.Speaker frequency and sound output" name="The output must be configurable to any frequency in the AFR (1000 Hz) -- @1.2 Bottom, middle and top of the AFR" status="passed" time="3.2e-05"><system-out>
+<![CDATA[
+@scenario.begin
+
+  @REQ-7.1
+  Scenario Outline: The output must be configurable to any frequency in the AFR (1000 Hz) -- @1.2 Bottom, middle and top of the AFR
+    When I set the stimulus frequency to 1000 Hz ... passed in 0.000s
+    Then the stimulus frequency is 1000 Hz within a tolerance of 0.02 ... passed in 0.000s
+
+@scenario.end
+--------------------------------------------------------------------------------
+]]>
+</system-out></testcase><testcase classname="speaker.Speaker frequency and sound output" name="The output must be configurable to any frequency in the AFR (20000 Hz) -- @1.3 Bottom, middle and top of the AFR" status="passed" time="3.1e-05"><system-out>
+<![CDATA[
+@scenario.begin
+
+  @REQ-7.1
+  Scenario Outline: The output must be configurable to any frequency in the AFR (20000 Hz) -- @1.3 Bottom, middle and top of the AFR
+    When I set the stimulus frequency to 20000 Hz ... passed in 0.000s
+    Then the stimulus frequency is 20000 Hz within a tolerance of 0.02 ... passed in 0.000s
+
+@scenario.end
+--------------------------------------------------------------------------------
+]]>
+</system-out></testcase><testcase classname="speaker.Speaker frequency and sound output" name="The sound set to ON should power the sound on" status="passed" time="3e-05"><system-out>
+<![CDATA[
+@scenario.begin
+
+  @REQ-7.2
+  Scenario: The sound set to ON should power the sound on
+    When I turn the sound ON ... passed in 0.000s
+    Then the sound is ON ... passed in 0.000s
+
+@scenario.end
+--------------------------------------------------------------------------------
+]]>
+</system-out></testcase><testcase classname="speaker.Speaker frequency and sound output" name="The sound set to OFF should power the sound off" status="passed" time="4.5e-05"><system-out>
+<![CDATA[
+@scenario.begin
+
+  @REQ-7.3
+  Scenario: The sound set to OFF should power the sound off
+    Given I turn the sound ON ... passed in 0.000s
+    When I turn the sound OFF ... passed in 0.000s
+    Then the sound is OFF ... passed in 0.000s
+
+@scenario.end
+--------------------------------------------------------------------------------
+]]>
+</system-out></testcase><testcase classname="speaker.Speaker frequency and sound output" name="A frequency the phase step cannot reach within tolerance is refused" status="passed" time="2e-05"><system-out>
+<![CDATA[
+@scenario.begin
+
+  @extra
+  Scenario: A frequency the phase step cannot reach within tolerance is refused
+    Then setting the stimulus frequency to 22 Hz is refused ... passed in 0.000s
+
+@scenario.end
+--------------------------------------------------------------------------------
+]]>
+</system-out></testcase><testcase classname="speaker.Speaker frequency and sound output" name="A frequency the phase accumulator cannot produce is refused (-20 Hz) -- @1.1 " status="passed" time="1.9e-05"><system-out>
+<![CDATA[
+@scenario.begin
+
+  @extra
+  Scenario Outline: A frequency the phase accumulator cannot produce is refused (-20 Hz) -- @1.1 
+    Then setting the stimulus frequency to -20 Hz is refused ... passed in 0.000s
+
+@scenario.end
+--------------------------------------------------------------------------------
+]]>
+</system-out></testcase><testcase classname="speaker.Speaker frequency and sound output" name="A frequency the phase accumulator cannot produce is refused (0 Hz) -- @1.2 " status="passed" time="1.7e-05"><system-out>
+<![CDATA[
+@scenario.begin
+
+  @extra
+  Scenario Outline: A frequency the phase accumulator cannot produce is refused (0 Hz) -- @1.2 
+    Then setting the stimulus frequency to 0 Hz is refused ... passed in 0.000s
+
+@scenario.end
+--------------------------------------------------------------------------------
+]]>
+</system-out></testcase><testcase classname="speaker.Speaker frequency and sound output" name="A frequency the phase accumulator cannot produce is refused (50000 Hz) -- @1.3 " status="passed" time="1.5e-05"><system-out>
+<![CDATA[
+@scenario.begin
+
+  @extra
+  Scenario Outline: A frequency the phase accumulator cannot produce is refused (50000 Hz) -- @1.3 
+    Then setting the stimulus frequency to 50000 Hz is refused ... passed in 0.000s
+
+@scenario.end
+--------------------------------------------------------------------------------
+]]>
+</system-out></testcase><testcase classname="speaker.Speaker frequency and sound output" name="A frequency the phase accumulator cannot produce is refused (60000 Hz) -- @1.4 " status="passed" time="1.6e-05"><system-out>
+<![CDATA[
+@scenario.begin
+
+  @extra
+  Scenario Outline: A frequency the phase accumulator cannot produce is refused (60000 Hz) -- @1.4 
+    Then setting the stimulus frequency to 60000 Hz is refused ... passed in 0.000s
+
+@scenario.end
+--------------------------------------------------------------------------------
+]]>
+</system-out></testcase><testcase classname="speaker.Speaker frequency and sound output" name="A frequency the phase accumulator cannot produce is refused (inf Hz) -- @1.5 " status="passed" time="1.5e-05"><system-out>
+<![CDATA[
+@scenario.begin
+
+  @extra
+  Scenario Outline: A frequency the phase accumulator cannot produce is refused (inf Hz) -- @1.5 
+    Then setting the stimulus frequency to inf Hz is refused ... passed in 0.000s
+
+@scenario.end
+--------------------------------------------------------------------------------
+]]>
+</system-out></testcase><testcase classname="speaker.Speaker frequency and sound output" name="A frequency the phase accumulator cannot produce is refused (nan Hz) -- @1.6 " status="passed" time="1.5e-05"><system-out>
+<![CDATA[
+@scenario.begin
+
+  @extra
+  Scenario Outline: A frequency the phase accumulator cannot produce is refused (nan Hz) -- @1.6 
+    Then setting the stimulus frequency to nan Hz is refused ... passed in 0.000s
+
+@scenario.end
+--------------------------------------------------------------------------------
+]]>
+</system-out></testcase><testcase classname="speaker.Speaker frequency and sound output" name="The highest phase step below half the sample rate is accepted" status="passed" time="3e-05"><system-out>
+<![CDATA[
+@scenario.begin
+
+  @extra
+  Scenario: The highest phase step below half the sample rate is accepted
+    When I set the stimulus frequency to 49998 Hz ... passed in 0.000s
+    Then the stimulus frequency is 49998 Hz within a tolerance of 0.02 ... passed in 0.000s
+
+@scenario.end
+--------------------------------------------------------------------------------
+]]>
+</system-out></testcase><testcase classname="speaker.Speaker frequency and sound output" name="The nearest phase step is used" status="passed" time="3e-05"><system-out>
+<![CDATA[
+@scenario.begin
+
+  @extra
+  Scenario: The nearest phase step is used
+    When I set the stimulus frequency to 24 Hz ... passed in 0.000s
+    Then the stimulus frequency is 24 Hz within a tolerance of 0.02 ... passed in 0.000s
+
+@scenario.end
+--------------------------------------------------------------------------------
+]]>
+</system-out></testcase></testsuite>

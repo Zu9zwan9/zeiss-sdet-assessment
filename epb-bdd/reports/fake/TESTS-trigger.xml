@@ -1,0 +1,37 @@
+<testsuite name="trigger.Trigger modes" tests="3" errors="0" failures="0" skipped="0" time="0.000119" timestamp="2026-12-07T13:15:19.254291" hostname="mbard.local"><testcase classname="trigger.Trigger modes" name="The EPB module shall support AUX trigger configuration" status="passed" time="5.9e-05"><system-out>
+<![CDATA[
+@scenario.begin
+
+  @REQ-2.1
+  Scenario: The EPB module shall support AUX trigger configuration
+    When I set the trigger source to AUX ... passed in 0.000s
+    Then the trigger source is AUX ... passed in 0.000s
+
+@scenario.end
+--------------------------------------------------------------------------------
+]]>
+</system-out></testcase><testcase classname="trigger.Trigger modes" name="The EPB module shall support laser (SS) trigger configuration" status="passed" time="4.3e-05"><system-out>
+<![CDATA[
+@scenario.begin
+
+  @REQ-2.2
+  Scenario: The EPB module shall support laser (SS) trigger configuration
+    Given I set the trigger source to AUX ... passed in 0.000s
+    When I set the trigger source to SS ... passed in 0.000s
+    Then the trigger source is SS ... passed in 0.000s
+
+@scenario.end
+--------------------------------------------------------------------------------
+]]>
+</system-out></testcase><testcase classname="trigger.Trigger modes" name="An unknown trigger source is refused" status="passed" time="1.7e-05"><system-out>
+<![CDATA[
+@scenario.begin
+
+  @extra
+  Scenario: An unknown trigger source is refused
+    Then setting the trigger source to "laser" is refused ... passed in 0.000s
+
+@scenario.end
+--------------------------------------------------------------------------------
+]]>
+</system-out></testcase></testsuite>

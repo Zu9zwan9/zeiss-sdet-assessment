@@ -1,0 +1,64 @@
+<testsuite name="b_mode_scan.B-Mode scanning" tests="5" errors="0" failures="0" skipped="0" time="0.000234" timestamp="2026-12-07T13:15:19.241668" hostname="mbard.local"><testcase classname="b_mode_scan.B-Mode scanning" name="The EPB must be configurable to scan in B-Mode (2D)" status="passed" time="5.5e-05"><system-out>
+<![CDATA[
+@scenario.begin
+
+  @REQ-4.1
+  Scenario: The EPB must be configurable to scan in B-Mode (2D)
+    When I start a B-Mode scan from 500, 500 to 520, 520 ... passed in 0.000s
+    Then the scan runs from 500, 500 to 520, 520 ... passed in 0.000s
+
+@scenario.end
+--------------------------------------------------------------------------------
+]]>
+</system-out></testcase><testcase classname="b_mode_scan.B-Mode scanning" name="When queried the EPB must report back that it is scanning in B-Mode (2D)" status="passed" time="3.6e-05"><system-out>
+<![CDATA[
+@scenario.begin
+
+  @REQ-4.2
+  Scenario: When queried the EPB must report back that it is scanning in B-Mode (2D)
+    When I start a B-Mode scan from 500, 500 to 520, 520 ... passed in 0.000s
+    Then the EPB reports it is scanning in B-Mode (2D) ... passed in 0.000s
+
+@scenario.end
+--------------------------------------------------------------------------------
+]]>
+</system-out></testcase><testcase classname="b_mode_scan.B-Mode scanning" name="A B-Mode scan performed with parameters 500, 500, 520, 520 should be successful" status="passed" time="4.9e-05"><system-out>
+<![CDATA[
+@scenario.begin
+
+  @REQ-4.3
+  Scenario: A B-Mode scan performed with parameters 500, 500, 520, 520 should be successful
+    When I start a B-Mode scan from 500, 500 to 520, 520 ... passed in 0.000s
+    Then the EPB reports it is scanning in B-Mode (2D) ... passed in 0.000s
+    And the scan runs from 500, 500 to 520, 520 ... passed in 0.000s
+
+@scenario.end
+--------------------------------------------------------------------------------
+]]>
+</system-out></testcase><testcase classname="b_mode_scan.B-Mode scanning" name="Aborting the scan should stop the scanning" status="passed" time="4.6e-05"><system-out>
+<![CDATA[
+@scenario.begin
+
+  @REQ-4.4
+  Scenario: Aborting the scan should stop the scanning
+    Given I start a B-Mode scan from 500, 500 to 520, 520 ... passed in 0.000s
+    When I abort the scan ... passed in 0.000s
+    Then the EPB reports it is not scanning ... passed in 0.000s
+
+@scenario.end
+--------------------------------------------------------------------------------
+]]>
+</system-out></testcase><testcase classname="b_mode_scan.B-Mode scanning" name="A scan mode outside the stories is refused and the running scan continues" status="passed" time="4.8e-05"><system-out>
+<![CDATA[
+@scenario.begin
+
+  @extra
+  Scenario: A scan mode outside the stories is refused and the running scan continues
+    Given I start a B-Mode scan from 500, 500 to 520, 520 ... passed in 0.000s
+    Then starting a scan in mode "c" is refused ... passed in 0.000s
+    And the EPB reports it is scanning in B-Mode (2D) ... passed in 0.000s
+
+@scenario.end
+--------------------------------------------------------------------------------
+]]>
+</system-out></testcase></testsuite>

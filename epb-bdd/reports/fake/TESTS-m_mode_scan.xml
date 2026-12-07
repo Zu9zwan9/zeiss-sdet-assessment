@@ -1,0 +1,51 @@
+<testsuite name="m_mode_scan.M-Mode scanning" tests="4" errors="0" failures="0" skipped="0" time="0.000162" timestamp="2026-12-07T13:15:19.247603" hostname="mbard.local"><testcase classname="m_mode_scan.M-Mode scanning" name="The EPB must be configurable to scan in M-Mode (1D)" status="passed" time="3.4e-05"><system-out>
+<![CDATA[
+@scenario.begin
+
+  @REQ-5.1
+  Scenario: The EPB must be configurable to scan in M-Mode (1D)
+    When I start an M-Mode scan at 300, 700 ... passed in 0.000s
+    Then the scan targets 300, 700 ... passed in 0.000s
+
+@scenario.end
+--------------------------------------------------------------------------------
+]]>
+</system-out></testcase><testcase classname="m_mode_scan.M-Mode scanning" name="When queried the EPB must report back that it is scanning in M-Mode (1D)" status="passed" time="3.2e-05"><system-out>
+<![CDATA[
+@scenario.begin
+
+  @REQ-5.2
+  Scenario: When queried the EPB must report back that it is scanning in M-Mode (1D)
+    When I start an M-Mode scan at 512, 512 ... passed in 0.000s
+    Then the EPB reports it is scanning in M-Mode (1D) ... passed in 0.000s
+
+@scenario.end
+--------------------------------------------------------------------------------
+]]>
+</system-out></testcase><testcase classname="m_mode_scan.M-Mode scanning" name="A M-Mode scan performed with parameters 512, 512 should be successful" status="passed" time="4.6e-05"><system-out>
+<![CDATA[
+@scenario.begin
+
+  @REQ-5.3
+  Scenario: A M-Mode scan performed with parameters 512, 512 should be successful
+    When I start an M-Mode scan at 512, 512 ... passed in 0.000s
+    Then the EPB reports it is scanning in M-Mode (1D) ... passed in 0.000s
+    And the scan targets 512, 512 ... passed in 0.000s
+
+@scenario.end
+--------------------------------------------------------------------------------
+]]>
+</system-out></testcase><testcase classname="m_mode_scan.M-Mode scanning" name="Aborting the scan should stop the scanning" status="passed" time="5e-05"><system-out>
+<![CDATA[
+@scenario.begin
+
+  @REQ-5.4
+  Scenario: Aborting the scan should stop the scanning
+    Given I start an M-Mode scan at 512, 512 ... passed in 0.000s
+    When I abort the scan ... passed in 0.000s
+    Then the EPB reports it is not scanning ... passed in 0.000s
+
+@scenario.end
+--------------------------------------------------------------------------------
+]]>
+</system-out></testcase></testsuite>

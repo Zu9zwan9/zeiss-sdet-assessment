@@ -1,0 +1,26 @@
+<testsuite name="peripheral_power.Peripheral power" tests="2" errors="0" failures="0" skipped="0" time="8.2e-05" timestamp="2026-12-07T13:15:19.248250" hostname="mbard.local"><testcase classname="peripheral_power.Peripheral power" name="The EPB should be on when the EPB is powered on" status="passed" time="3.5e-05"><system-out>
+<![CDATA[
+@scenario.begin
+
+  @REQ-3.1
+  Scenario: The EPB should be on when the EPB is powered on
+    When I power the peripherals on ... passed in 0.000s
+    Then the peripheral power is on ... passed in 0.000s
+
+@scenario.end
+--------------------------------------------------------------------------------
+]]>
+</system-out></testcase><testcase classname="peripheral_power.Peripheral power" name="The EPB should be off when the EPB is powered off" status="passed" time="4.6e-05"><system-out>
+<![CDATA[
+@scenario.begin
+
+  @REQ-3.2
+  Scenario: The EPB should be off when the EPB is powered off
+    Given I power the peripherals on ... passed in 0.000s
+    When I power the peripherals off ... passed in 0.000s
+    Then the peripheral power is off ... passed in 0.000s
+
+@scenario.end
+--------------------------------------------------------------------------------
+]]>
+</system-out></testcase></testsuite>

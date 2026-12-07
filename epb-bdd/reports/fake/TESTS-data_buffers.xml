@@ -1,0 +1,58 @@
+<testsuite name="data_buffers.Data buffers over the serial connection" tests="4" errors="0" failures="0" skipped="0" time="0.003206" timestamp="2026-12-07T13:15:19.246370" hostname="mbard.local"><testcase classname="data_buffers.Data buffers over the serial connection" name="Data buffers must be returned over the EPB connection" status="passed" time="0.000137"><system-out>
+<![CDATA[
+@scenario.begin
+
+  @REQ-6.1
+  Scenario: Data buffers must be returned over the EPB connection
+    When I collect 1000 audio samples ... passed in 0.000s
+    Then at least 1000 samples are returned ... passed in 0.000s
+
+@scenario.end
+--------------------------------------------------------------------------------
+]]>
+</system-out></testcase><testcase classname="data_buffers.Data buffers over the serial connection" name="Sound buffers collected with size 20000 should be greater than or equal to 20000" status="passed" time="0.001178"><system-out>
+<![CDATA[
+@scenario.begin
+
+  @REQ-6.2 @REQ-6.3
+  Scenario: Sound buffers collected with size 20000 should be greater than or equal to 20000
+    Given I set the trigger source to AUX ... passed in 0.000s
+    And I set the stimulus gain to 0.5 ... passed in 0.000s
+    And I set the stimulus frequency to 1100 Hz ... passed in 0.000s
+    And I start an M-Mode scan at 500, 500 ... passed in 0.000s
+    When I collect 20000 audio samples ... passed in 0.001s
+    Then at least 20000 samples are returned ... passed in 0.000s
+
+@scenario.end
+--------------------------------------------------------------------------------
+]]>
+</system-out></testcase><testcase classname="data_buffers.Data buffers over the serial connection" name="The buffer carries the configured stimulus tone" status="passed" time="0.00176"><system-out>
+<![CDATA[
+@scenario.begin
+
+  @extra
+  Scenario: The buffer carries the configured stimulus tone
+    Given I set the stimulus gain to 0.5 ... passed in 0.000s
+    And I set the stimulus frequency to 1100 Hz with a tolerance of 0.01 ... passed in 0.000s
+    And I turn the sound ON ... passed in 0.000s
+    When I collect 20000 audio samples ... passed in 0.001s
+    Then the samples carry a 1100 Hz tone within a tolerance of 0.01 ... passed in 0.001s
+
+@scenario.end
+--------------------------------------------------------------------------------
+]]>
+</system-out></testcase><testcase classname="data_buffers.Data buffers over the serial connection" name="The buffer is silent while the sound is off" status="passed" time="0.000132"><system-out>
+<![CDATA[
+@scenario.begin
+
+  @extra
+  Scenario: The buffer is silent while the sound is off
+    Given I set the stimulus gain to 0.5 ... passed in 0.000s
+    And I set the stimulus frequency to 1100 Hz ... passed in 0.000s
+    When I collect 1000 audio samples ... passed in 0.000s
+    Then the samples are silent ... passed in 0.000s
+
+@scenario.end
+--------------------------------------------------------------------------------
+]]>
+</system-out></testcase></testsuite>

@@ -1,0 +1,107 @@
+<testsuite name="stimulus.Stimulus frequency and gain" tests="9" errors="0" failures="0" skipped="0" time="0.000267" timestamp="2026-12-07T13:15:19.253415" hostname="mbard.local"><testcase classname="stimulus.Stimulus frequency and gain" name="The output must have gain and frequency configurable" status="passed" time="5.1e-05"><system-out>
+<![CDATA[
+@scenario.begin
+
+  @REQ-1.1
+  Scenario: The output must have gain and frequency configurable
+    When I set the stimulus to gain 0.5 and frequency 1100 Hz with a tolerance of 0.01 ... passed in 0.000s
+    Then the integer stimulus gain is 511 ... passed in 0.000s
+    And the stimulus frequency is 1100 Hz within a tolerance of 0.01 ... passed in 0.000s
+
+@scenario.end
+--------------------------------------------------------------------------------
+]]>
+</system-out></testcase><testcase classname="stimulus.Stimulus frequency and gain" name="Stimulus gain set to 0.5 should have an integer gain of 511" status="passed" time="3e-05"><system-out>
+<![CDATA[
+@scenario.begin
+
+  @REQ-1.2
+  Scenario: Stimulus gain set to 0.5 should have an integer gain of 511
+    When I set the stimulus gain to 0.5 ... passed in 0.000s
+    Then the integer stimulus gain is 511 ... passed in 0.000s
+
+@scenario.end
+--------------------------------------------------------------------------------
+]]>
+</system-out></testcase><testcase classname="stimulus.Stimulus frequency and gain" name="Frequency set to 1100 should have the frequency set to 1100 with a tolerance of 0.01" status="passed" time="3.4e-05"><system-out>
+<![CDATA[
+@scenario.begin
+
+  @REQ-1.3
+  Scenario: Frequency set to 1100 should have the frequency set to 1100 with a tolerance of 0.01
+    When I set the stimulus frequency to 1100 Hz with a tolerance of 0.01 ... passed in 0.000s
+    Then the stimulus frequency is 1100 Hz within a tolerance of 0.01 ... passed in 0.000s
+
+@scenario.end
+--------------------------------------------------------------------------------
+]]>
+</system-out></testcase><testcase classname="stimulus.Stimulus frequency and gain" name="Stimulus gain 0 reads back as integer gain 0 -- @1.1 " status="passed" time="3.5e-05"><system-out>
+<![CDATA[
+@scenario.begin
+
+  @extra
+  Scenario Outline: Stimulus gain 0 reads back as integer gain 0 -- @1.1 
+    When I set the stimulus gain to 0 ... passed in 0.000s
+    Then the integer stimulus gain is 0 ... passed in 0.000s
+
+@scenario.end
+--------------------------------------------------------------------------------
+]]>
+</system-out></testcase><testcase classname="stimulus.Stimulus frequency and gain" name="Stimulus gain 0.25 reads back as integer gain 255 -- @1.2 " status="passed" time="3.1e-05"><system-out>
+<![CDATA[
+@scenario.begin
+
+  @extra
+  Scenario Outline: Stimulus gain 0.25 reads back as integer gain 255 -- @1.2 
+    When I set the stimulus gain to 0.25 ... passed in 0.000s
+    Then the integer stimulus gain is 255 ... passed in 0.000s
+
+@scenario.end
+--------------------------------------------------------------------------------
+]]>
+</system-out></testcase><testcase classname="stimulus.Stimulus frequency and gain" name="Stimulus gain 1 reads back as integer gain 1023 -- @1.3 " status="passed" time="3.1e-05"><system-out>
+<![CDATA[
+@scenario.begin
+
+  @extra
+  Scenario Outline: Stimulus gain 1 reads back as integer gain 1023 -- @1.3 
+    When I set the stimulus gain to 1 ... passed in 0.000s
+    Then the integer stimulus gain is 1023 ... passed in 0.000s
+
+@scenario.end
+--------------------------------------------------------------------------------
+]]>
+</system-out></testcase><testcase classname="stimulus.Stimulus frequency and gain" name="A gain outside 0 to 1 is refused (-0.01) -- @1.1 " status="passed" time="2e-05"><system-out>
+<![CDATA[
+@scenario.begin
+
+  @extra
+  Scenario Outline: A gain outside 0 to 1 is refused (-0.01) -- @1.1 
+    Then setting the stimulus gain to -0.01 is refused ... passed in 0.000s
+
+@scenario.end
+--------------------------------------------------------------------------------
+]]>
+</system-out></testcase><testcase classname="stimulus.Stimulus frequency and gain" name="A gain outside 0 to 1 is refused (1.01) -- @1.2 " status="passed" time="1.8e-05"><system-out>
+<![CDATA[
+@scenario.begin
+
+  @extra
+  Scenario Outline: A gain outside 0 to 1 is refused (1.01) -- @1.2 
+    Then setting the stimulus gain to 1.01 is refused ... passed in 0.000s
+
+@scenario.end
+--------------------------------------------------------------------------------
+]]>
+</system-out></testcase><testcase classname="stimulus.Stimulus frequency and gain" name="A gain outside 0 to 1 is refused (nan) -- @1.3 " status="passed" time="1.7e-05"><system-out>
+<![CDATA[
+@scenario.begin
+
+  @extra
+  Scenario Outline: A gain outside 0 to 1 is refused (nan) -- @1.3 
+    Then setting the stimulus gain to nan is refused ... passed in 0.000s
+
+@scenario.end
+--------------------------------------------------------------------------------
+]]>
+</system-out></testcase></testsuite>
