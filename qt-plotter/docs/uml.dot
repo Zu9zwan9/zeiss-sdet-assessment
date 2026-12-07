@@ -1,0 +1,49 @@
+digraph UML {
+  rankdir=TB; nodesep=0.6; ranksep=0.7;
+  node [shape=box, fontname="Helvetica", fontsize=11];
+  edge [fontname="Helvetica", fontsize=10, labeldistance=2.2, labelangle=25];
+
+  // Qt classes: name only
+  QMainWindow; QWidget; QDoubleValidator; QTabWidget; QLineEdit; QLabel; QChartView;
+
+  // Own classes: name, attributes, operations. They use HTML-like labels, the only
+  // Graphviz labels that can underline: UML underlines static members.
+  MainWindow [shape=plain, label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5">
+    <TR><TD>MainWindow</TD></TR>
+    <HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT">- m_tabs : QTabWidget*<BR/>- m_input : InputTab*<BR/>- m_chart : ChartTab*<BR/></TD></TR>
+    <HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT">+ MainWindow(parent : QWidget*)<BR/></TD></TR>
+  </TABLE>>];
+  InputTab [shape=plain, label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5">
+    <TR><TD>InputTab</TD></TR>
+    <HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT"><U>+ FieldCount : int = 6</U><BR/><U>+ MinValue : int = 0</U><BR/><U>+ MaxValue : int = 50</U><BR/><U>+ Decimals : int = 2</U><BR/>- m_fields : QList&lt;QLineEdit*&gt;<BR/>- m_messages : QList&lt;QLabel*&gt;<BR/></TD></TR>
+    <HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT">+ InputTab(parent : QWidget*)<BR/>- plot()<BR/>- clear()<BR/>- problem(index : int, when : When) : QString<BR/>+ «signal» plotRequested(points : QList&lt;QPointF&gt;)<BR/>+ «signal» clearRequested()<BR/></TD></TR>
+  </TABLE>>];
+  ChartTab [shape=plain, label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5">
+    <TR><TD>ChartTab</TD></TR>
+    <HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT">- m_chart : QChart*<BR/>- m_axisX : QAbstractAxis*<BR/>- m_axisY : QAbstractAxis*<BR/>- m_points : QScatterSeries*<BR/>- m_lines : QList&lt;QLineSeries*&gt;<BR/>- m_cursor : QScatterSeries*<BR/>- m_position : QLabel*<BR/>- m_value : QLineEdit* (read-only)<BR/>- m_prev : QPushButton*<BR/>- m_next : QPushButton*<BR/>- m_index : int<BR/></TD></TR>
+    <HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT">+ ChartTab(fieldCount : int, minValue : double, maxValue : double, parent : QWidget*)<BR/>+ points() : QList&lt;QPointF&gt;<BR/>+ lineCount() : int<BR/>+ «slot» setPoints(points : QList&lt;QPointF&gt;)<BR/>+ «slot» clear()<BR/>+ «slot» next()<BR/>+ «slot» previous()<BR/># changeEvent(event : QEvent*)<BR/>- applyPalette()<BR/>- select(index : int)<BR/>- drawLines(points : QList&lt;QPointF&gt;)<BR/></TD></TR>
+  </TABLE>>];
+  NumberValidator [shape=plain, label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5">
+    <TR><TD>NumberValidator</TD></TR>
+    <HR/><TR><TD ALIGN="LEFT" BALIGN="LEFT">+ NumberValidator(parent : QObject*)<BR/>+ validate(input : QString&amp;, pos : int&amp;) : State<BR/></TD></TR>
+  </TABLE>>];
+
+  // generalisation (hollow triangle at the base class)
+  QWidget -> QMainWindow [style=invis];   // layout only: keeps MainWindow between the two tabs
+  QMainWindow -> MainWindow [dir=back, arrowtail=empty];
+  QWidget -> InputTab [dir=back, arrowtail=empty];
+  QWidget -> ChartTab [dir=back, arrowtail=empty];
+  QDoubleValidator -> NumberValidator [dir=back, arrowtail=empty];
+
+  // composition (filled diamond at the owner, number of parts at the part)
+  MainWindow -> QTabWidget [dir=back, arrowtail=diamond, headlabel="1"];
+  MainWindow -> InputTab [dir=back, arrowtail=diamond, headlabel="1"];
+  MainWindow -> ChartTab [dir=back, arrowtail=diamond, headlabel="1"];
+  InputTab -> QLineEdit [dir=back, arrowtail=diamond, headlabel="6"];
+  InputTab -> QLabel [dir=back, arrowtail=diamond, headlabel="6"];
+  QLineEdit -> NumberValidator [dir=back, arrowtail=diamond, headlabel="1"];
+  ChartTab -> QChartView [dir=back, arrowtail=diamond, headlabel="1"];
+
+  // signal-to-slot connections made by MainWindow; InputTab does not include ChartTab
+  InputTab -> ChartTab [style=dashed, arrowhead=vee, label="  signals to slots, wired in MainWindow:\l  plotRequested to setPoints\l  clearRequested to clear\l"];
+}

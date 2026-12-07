@@ -1,0 +1,8 @@
+build/
+cmake-build-*/
+.venv/
+__pycache__/
+.idea/
+.DS_Store
+CMakeUserPresets.json
+CMakeLists.txt.user

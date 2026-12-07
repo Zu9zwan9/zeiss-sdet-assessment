@@ -1,0 +1,9 @@
+# Run:  clang-tidy -p build src/*.cpp      (configure with -DCMAKE_EXPORT_COMPILE_COMMANDS=ON)
+Checks: >
+  -*,bugprone-*,clang-analyzer-*,performance-*,modernize-*,misc-*,readability-*,cppcoreguidelines-*,
+  -modernize-use-trailing-return-type,
+  -readability-identifier-length,
+  -readability-magic-numbers,-cppcoreguidelines-avoid-magic-numbers,
+  -cppcoreguidelines-owning-memory,
+  -misc-include-cleaner
+HeaderFilterRegex: 'qt-plotter/src/.*'
